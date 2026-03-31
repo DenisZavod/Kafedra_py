@@ -4,9 +4,9 @@ from ttkthemes import ThemedTk
 import logik_authorization as la
 
 
-def button1_clicked(login, password):
+def button1_clicked(login, password, root):
     print("Кнопка 1 была нажата!")
-    la.auth_user(login, password)
+    la.auth_user(login, password, root)
 
 def create_window_authorization():
    
@@ -59,7 +59,7 @@ def create_window_authorization():
     password = ttk.Entry(frame_inbox, style="Custom.TEntry", show="*", font=('Arial', 16))
     password.grid(row=1, column=1, padx=5, pady=10, sticky="we") 
 
-    button1 = ttk.Button(frame_inbox, text="Войти", style="CustomButton.TButton", command=lambda:button1_clicked(login, password))
+    button1 = ttk.Button(frame_inbox, text="Войти", style="CustomButton.TButton", command=lambda:button1_clicked(login, password, root))
     button1.grid(row=2, column=1, padx=5, pady=10, sticky="we", rowspan=2)
 
 
