@@ -8,10 +8,12 @@ from tkinter.messagebox import OK, INFO, showinfo
 
 # окно для авторизации в программе
 
-def create_window_authorization ():
+def create_window_authorization():
     root = ThemedTk(theme="clam") #  Root window must be a ThemedTk window to apply themes.
     root.geometry("700x370")
     root.title("Кафедра")
     root.resizable(False, False)
     root.configure(bg="#7FCCFF")
     root.mainloop()
+
+create_window_authorization()
