@@ -1,6 +1,12 @@
 import tkinter as tk
 from tkinter import ttk
 from ttkthemes import ThemedTk
+import logik_authorization as la
+
+
+def button1_clicked(login, password):
+    print("Кнопка 1 была нажата!")
+    la.auth_user(login, password)
 
 def create_window_authorization():
    
@@ -17,6 +23,19 @@ def create_window_authorization():
     style.configure("Custom1.TLabel", font=('Arial', 16, 'bold'), background="#7FFFD4")
     
     style.configure("Custom.TEntry")
+
+    style.configure(
+        "CustomButton.TButton",
+        background="#FF8C00",
+        foreground="white",
+        relief="raised",
+        borderwidth=1
+    )
+
+    style.map(
+    "CustomButton.TButton",
+    background=[("active", "#B22222")],  # Новый цвет при наведении
+    )
 
    
     frame1 = ttk.Frame(root, style="Custom.TFrame")
@@ -40,6 +59,12 @@ def create_window_authorization():
     password = ttk.Entry(frame_inbox, style="Custom.TEntry", show="*", font=('Arial', 16))
     password.grid(row=1, column=1, padx=5, pady=10, sticky="we") 
 
+    button1 = ttk.Button(frame_inbox, text="Войти", style="CustomButton.TButton", command=lambda:button1_clicked(login, password))
+    button1.grid(row=2, column=1, padx=5, pady=10, sticky="we", rowspan=2)
+
+
     root.mainloop()
 
 create_window_authorization()
+
+
