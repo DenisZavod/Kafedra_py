@@ -5,5 +5,45 @@ from ttkthemes import ThemedTk
 def create_window_main(root):
     window_main = tk.Toplevel(root)  
     window_main.title("АИС Кафедра")
-    window_main.geometry("700x600")
+    window_main.geometry("700x450")
+    window_main.resizable(False, False)
     window_main.configure(bg="#7FCCFF")
+
+    style2 = ttk.Style()
+    style2.configure("Custom2.TFrame", background="#7FFFD4") 
+
+    
+    style2.configure(
+        "CustomButton2.TButton",
+        background="#FF8C00",
+        foreground="white",
+        relief="raised",
+        borderwidth=1,
+        padding=95,
+        font=("Arial", 14, "bold")
+    )
+    
+    
+    style2.map(
+        "CustomButton2.TButton", 
+        background=[("active", "#B22222")],  
+    )
+
+    frame_main = ttk.Frame(window_main, style="Custom2.TFrame")
+    frame_main.pack(expand=True, padx=10, pady=10, fill=tk.BOTH) 
+
+    
+    frame_main.grid_columnconfigure(0, weight=1)
+    frame_main.grid_columnconfigure(1, weight=1)
+
+    btn1 = ttk.Button(frame_main, text="Успеваемость", style="CustomButton2.TButton")
+    btn1.grid(row=0, column=0, sticky="ew")
+
+    btn2 = ttk.Button(frame_main, text="Посещаемость", style="CustomButton2.TButton")
+    btn2.grid(row=0, column=1, sticky="ew")
+
+    btn3 = ttk.Button(frame_main, text="Настройки", style="CustomButton2.TButton")
+    btn3.grid(row=1, column=0, sticky="ew")
+
+    btn4 = ttk.Button(frame_main, text="Отчеты", style="CustomButton2.TButton")
+    btn4.grid(row=1, column=1, sticky="ew")
