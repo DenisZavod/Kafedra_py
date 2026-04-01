@@ -1,6 +1,13 @@
 import tkinter as tk
 from tkinter import ttk
 from ttkthemes import ThemedTk
+import window_settings_program as wsp
+import logik_settings_program as lsp
+
+
+def btn_3cliked(root):
+    print("Кнопка 3 была нажата!")
+    wsp.create_window_settings_program(root)
 
 def create_window_main(root):
     window_main = tk.Toplevel(root)  
@@ -42,7 +49,7 @@ def create_window_main(root):
     btn2 = ttk.Button(frame_main, text="Посещаемость", style="CustomButton2.TButton")
     btn2.grid(row=0, column=1, sticky="ew")
 
-    btn3 = ttk.Button(frame_main, text="Настройки ПО", style="CustomButton2.TButton")
+    btn3 = ttk.Button(frame_main, text="Настройки ПО", style="CustomButton2.TButton", command=lambda:btn_3cliked(root))
     btn3.grid(row=1, column=0, sticky="ew")
 
     btn4 = ttk.Button(frame_main, text="Конфигурация УД", style="CustomButton2.TButton")
