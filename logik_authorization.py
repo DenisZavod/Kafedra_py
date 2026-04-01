@@ -23,12 +23,7 @@ def auth_user(login, password , root):
         md5_hash = hashlib.md5(byte_data).hexdigest()
 
         if  (login.get() != check_login)  or  (md5_hash != check_password):
-            print("Неверный пароль!")
+            showinfo(title="Уведомление АИС", message="Неверный логин или пароль!")
         
         else:
-            print("Все хорошо!")
             window_main.create_window_main(root)
-
-
-        print(check_password)
-        print(check_login)
