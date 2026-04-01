@@ -5,7 +5,6 @@ import logik_authorization as la
 
 
 def button1_clicked(login, password, root):
-    print("Кнопка 1 была нажата!")
     la.auth_user(login, password, root)
 
 def create_window_authorization():

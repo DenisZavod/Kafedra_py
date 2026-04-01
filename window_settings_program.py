@@ -14,7 +14,7 @@ def button1_clicked(host, port, user, password, db):
 def create_window_settings_program(root):
     
     window_settings = tk.Toplevel(root)  
-    window_settings.title("Настройки ПО")
+    window_settings.title("Настройки удаленного доступа")
     window_settings.geometry("700x450")
     window_settings.resizable(False, False)
     window_settings.configure(bg="#7FCCFF")
