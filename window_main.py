@@ -4,7 +4,11 @@ from ttkthemes import ThemedTk
 import window_settings_program as wsp
 import logik_settings_program as lsp
 import window_user_settings as wus
+import window_attendance as wat
 
+
+def btn_2cliked(root):
+    wat.create_window_attendance(root)
 
 def btn_3cliked(root):
     wsp.create_window_settings_program(root)
@@ -49,7 +53,7 @@ def create_window_main(root):
     btn1 = ttk.Button(frame_main, text="Успеваемость", style="CustomButton2.TButton")
     btn1.grid(row=0, column=0, sticky="ew")
 
-    btn2 = ttk.Button(frame_main, text="Посещаемость", style="CustomButton2.TButton")
+    btn2 = ttk.Button(frame_main, text="Посещаемость", style="CustomButton2.TButton", command=lambda:btn_2cliked(root))
     btn2.grid(row=0, column=1, sticky="ew")
 
     btn3 = ttk.Button(frame_main, text="Настройки УД", style="CustomButton2.TButton", command=lambda:btn_3cliked(root))
