@@ -188,7 +188,17 @@ def pivot_attendance(course ,facultet, number, discipline):
                 pivot_table.columns = pivot_table.columns.strftime('%d.%m.%Y')
 
                 print(pivot_table)
-                pivot_table.to_excel("Посещаемость " + course.get() + "-" + facultet.get() + "-" + number.get() + " " + discipline.get() +  ".xlsx")
+                
+                with open('user_storage.json', 'r', encoding='utf-8') as file:
+                    content = file.read()
+                    data = json.loads(content)
+                    attendance_folder=data['attendance_storage']
+                    os.makedirs(attendance_folder, exist_ok=True)
+                    file_name = "Посещаемость " + course.get() + "-" + facultet.get() + "-" + number.get() + " " + discipline.get() +  ".xlsx"
+
+                    # Формируем полный путь к файлу
+                    file_path = os.path.join(attendance_folder, file_name)
+                    pivot_table.to_excel(file_path)
 
                 
     except Error as e:

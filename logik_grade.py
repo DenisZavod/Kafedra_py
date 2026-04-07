@@ -128,7 +128,17 @@ def pivot_grade(course ,facultet, number, discipline):
                     
                     correct_columns_order = sorted(order, key=order.get)
                     pivot_table = pivot_table.reindex(columns=correct_columns_order)
-                    pivot_table.to_excel("Успеваемость " + course.get() + "-" + facultet.get() + "-" + number.get() + " " + discipline.get() +  ".xlsx")
+                    
+                    with open('user_storage.json', 'r', encoding='utf-8') as file:
+                        content = file.read()
+                        data = json.loads(content)
+                        grade_folder=data['grade_storage']
+                        os.makedirs(grade_folder, exist_ok=True)
+                        file_name = "Успеваемость " + course.get() + "-" + facultet.get() + "-" + number.get() + " " + discipline.get() +  ".xlsx"
+
+                        # Формируем полный путь к файлу
+                        file_path = os.path.join(grade_folder, file_name)
+                        pivot_table.to_excel(file_path)
 
                 
     except Error as e:
