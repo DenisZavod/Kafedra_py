@@ -2,10 +2,12 @@ import tkinter as tk
 from tkinter import ttk
 from ttkthemes import ThemedTk
 import window_settings_program as wsp
-import logik_settings_program as lsp
 import window_user_settings as wus
 import window_attendance as wat
+import window_grade as wgr
 
+def btn_1cliked(root):
+    wgr.create_window_grade(root)
 
 def btn_2cliked(root):
     wat.create_window_attendance(root)
@@ -19,7 +21,7 @@ def btn_4cliked(root):
 def create_window_main(root):
     window_main = tk.Toplevel(root)  
     window_main.title("АИС Кафедра")
-    window_main.geometry("700x450")
+    window_main.geometry("700x455")
     window_main.resizable(False, False)
     window_main.configure(bg="#7FCCFF")
 
@@ -33,7 +35,7 @@ def create_window_main(root):
         foreground="white",
         relief="raised",
         borderwidth=1,
-        padding=90,
+        padding=57,
         font=("Arial", 14, "bold")
     )
     
@@ -50,7 +52,7 @@ def create_window_main(root):
     frame_main.grid_columnconfigure(0, weight=1)
     frame_main.grid_columnconfigure(1, weight=1)
 
-    btn1 = ttk.Button(frame_main, text="Успеваемость", style="CustomButton2.TButton")
+    btn1 = ttk.Button(frame_main, text="Успеваемость", style="CustomButton2.TButton", command=lambda:btn_1cliked(root))
     btn1.grid(row=0, column=0, sticky="ew")
 
     btn2 = ttk.Button(frame_main, text="Посещаемость", style="CustomButton2.TButton", command=lambda:btn_2cliked(root))
@@ -61,3 +63,9 @@ def create_window_main(root):
 
     btn4 = ttk.Button(frame_main, text="Конфигурация ПО", style="CustomButton2.TButton", command=lambda:btn_4cliked(root))
     btn4.grid(row=1, column=1, sticky="ew")
+    
+    btn5 = ttk.Button(frame_main, text="Каталоги пользователя", style="CustomButton2.TButton", command=lambda:btn_4cliked(root))
+    btn5.grid(row=2, column=0, sticky="ew")
+    
+    btn6 = ttk.Button(frame_main, text="Рассылка ведомостей", style="CustomButton2.TButton", command=lambda:btn_4cliked(root))
+    btn6.grid(row=2, column=1, sticky="ew")

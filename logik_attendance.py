@@ -2,6 +2,7 @@ import mysql.connector
 from mysql.connector import Error
 import json
 import pandas as pd
+import os
 from tkinter.messagebox import OK, INFO, showinfo
 
 import tkinter as tk
@@ -187,7 +188,7 @@ def pivot_attendance(course ,facultet, number, discipline):
                 pivot_table.columns = pivot_table.columns.strftime('%d.%m.%Y')
 
                 print(pivot_table)
-                pivot_table.to_excel("Посещаемость.xlsx")
+                pivot_table.to_excel("Посещаемость " + course.get() + "-" + facultet.get() + "-" + number.get() + " " + discipline.get() +  ".xlsx")
 
                 
     except Error as e:

@@ -5,12 +5,10 @@ import logik_attendance as lat
 
 
 def btn_att_clicked(kurs, facultet, number, discipline, table_attendance):
-    print('qwerty')
     lat.load_attendance(kurs, facultet, number, discipline, table_attendance)
 
 
 def btn_att_pandas_clicked(kurs, facultet, number, discipline):
-    print('qwerty')
     lat.pivot_attendance(kurs, facultet, number, discipline)
 
 
