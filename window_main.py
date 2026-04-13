@@ -5,6 +5,8 @@ import window_settings_program as wsp
 import window_user_settings as wus
 import window_attendance as wat
 import window_grade as wgr
+import window_user_storage as wust
+import window_mail as wml
 
 def btn_1cliked(root):
     wgr.create_window_grade(root)
@@ -17,6 +19,12 @@ def btn_3cliked(root):
 
 def btn_4cliked(root):
     wus.create_window_user_settings(root)
+    
+def btn_5cliked(root):
+    wust.create_window_user_storage(root)
+    
+def btn_6cliked(root):
+   wml.create_window_mail(root)
 
 def create_window_main(root):
     window_main = tk.Toplevel(root)  
@@ -64,8 +72,8 @@ def create_window_main(root):
     btn4 = ttk.Button(frame_main, text="Конфигурация ПО", style="CustomButton2.TButton", command=lambda:btn_4cliked(root))
     btn4.grid(row=1, column=1, sticky="ew")
     
-    btn5 = ttk.Button(frame_main, text="Каталоги пользователя", style="CustomButton2.TButton", command=lambda:btn_4cliked(root))
+    btn5 = ttk.Button(frame_main, text="Каталоги пользователя", style="CustomButton2.TButton", command=lambda:btn_5cliked(root))
     btn5.grid(row=2, column=0, sticky="ew")
     
-    btn6 = ttk.Button(frame_main, text="Рассылка ведомостей", style="CustomButton2.TButton", command=lambda:btn_4cliked(root))
+    btn6 = ttk.Button(frame_main, text="Рассылка ведомостей", style="CustomButton2.TButton", command=lambda:btn_6cliked(root))
     btn6.grid(row=2, column=1, sticky="ew")

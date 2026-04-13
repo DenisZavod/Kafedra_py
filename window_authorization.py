@@ -21,7 +21,7 @@ def create_window_authorization():
 
     style.configure("Custom1.TLabel", font=('Arial', 16, 'bold'), background="#7FFFD4")
     
-    style.configure("Custom.TEntry")
+    style.configure("Custom.TEntry") 
 
     style.configure(
         "CustomButton.TButton",
