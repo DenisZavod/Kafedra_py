@@ -9,6 +9,10 @@ import tkinter as tk
 from tkinter import ttk
 from ttkthemes import ThemedTk
 
+from openpyxl import load_workbook
+from openpyxl.utils import get_column_letter
+
+
 
 
 def get_list_course(cmb):
@@ -199,6 +203,18 @@ def pivot_attendance(course ,facultet, number, discipline):
                     # Формируем полный путь к файлу
                     file_path = os.path.join(attendance_folder, file_name)
                     pivot_table.to_excel(file_path)
+                    
+                    wb = load_workbook(file_path)
+                    ws = wb.active
+                    ws.column_dimensions['A'].width = 40
+                    
+                    for i in range(2, ws.max_column + 1):
+                        col_letter = get_column_letter(i)
+                        ws.column_dimensions[col_letter].width = 15
+                    
+                    ws.freeze_panes = 'B1'
+                    wb.save(file_path)
+                    wb.close()
 
                 
     except Error as e:
