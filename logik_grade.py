@@ -9,6 +9,8 @@ import tkinter as tk
 from tkinter import ttk
 from ttkthemes import ThemedTk
 
+from openpyxl import load_workbook
+
 def load_grade(course ,facultet, number, discipline, table_grade):
 
     for item in table_grade.get_children():
@@ -105,8 +107,9 @@ def pivot_grade(course ,facultet, number, discipline):
                     rows2 = cursor2.fetchall()
                     columns2 = [i[0] for i in cursor2.description]
                     
-                    df_order = pd.DataFrame(rows2, columns=columns2)                 
+                    df_order = pd.DataFrame(rows2, columns=columns2)   
                     names_list = df_order['name_work'].tolist()
+                    
                     order = {name: index + 1 for index, name in enumerate(names_list)}
 
                     df = pd.DataFrame(rows, columns=columns)
@@ -117,6 +120,9 @@ def pivot_grade(course ,facultet, number, discipline):
                     df_new.insert(1, col_name, temp_col)
                     df_new = df_new.drop(['Surname', 'Name', 'Oldname'], axis=1)
                     df_new = df_new.drop(['idstudenthomework'], axis=1)
+                    
+                    df_new['result'] = 'Зачет'
+                    
 
                     pivot_table = df_new.pivot_table(
                             index='ФИО студента',
@@ -125,7 +131,7 @@ def pivot_grade(course ,facultet, number, discipline):
                             aggfunc='first',            
                             fill_value=''
                         )
-                    
+                
                     correct_columns_order = sorted(order, key=order.get)
                     pivot_table = pivot_table.reindex(columns=correct_columns_order)
                     
@@ -139,6 +145,22 @@ def pivot_grade(course ,facultet, number, discipline):
                         # Формируем полный путь к файлу
                         file_path = os.path.join(grade_folder, file_name)
                         pivot_table.to_excel(file_path)
+                        
+                        df_update = pd.read_excel(file_path, sheet_name=0)
+                        new_columns = [df_update.columns[0]]
+                        for i in range(1, len(df_update.columns)):
+                            new_columns.append(f'ЛР {i}')
+                        
+                        df_update.columns = new_columns
+                        df_update.to_excel(file_path, index=False)
+                        
+                        wb = load_workbook(file_path)
+                        ws = wb.active
+                        ws.column_dimensions['A'].width = 40
+                        ws.freeze_panes = 'B1'
+                        wb.save(file_path)
+                        wb.close()
+                        
 
                 
     except Error as e:
