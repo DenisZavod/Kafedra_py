@@ -7,6 +7,7 @@ import window_attendance as wat
 import window_grade as wgr
 import window_user_storage as wust
 import window_mail as wml
+import window_upload_form as wuf
 
 def btn_1cliked(root):
     wgr.create_window_grade(root)
@@ -26,10 +27,13 @@ def btn_5cliked(root):
 def btn_6cliked(root):
    wml.create_window_mail(root)
 
+def btn_7cliked(root):
+   wuf.create_window_upload_form(root)
+
 def create_window_main(root):
     window_main = tk.Toplevel(root)  
     window_main.title("АИС Кафедра")
-    window_main.geometry("700x455")
+    window_main.geometry("700x600")
     window_main.resizable(False, False)
     window_main.configure(bg="#7FCCFF")
 
@@ -77,3 +81,6 @@ def create_window_main(root):
     
     btn6 = ttk.Button(frame_main, text="Рассылка ведомостей", style="CustomButton2.TButton", command=lambda:btn_6cliked(root))
     btn6.grid(row=2, column=1, sticky="ew")
+    
+    btn7 = ttk.Button(frame_main, text="Импорт списка", style="CustomButton2.TButton", command=lambda:btn_7cliked(root))
+    btn7.grid(row=3, column=0, sticky="ew")
