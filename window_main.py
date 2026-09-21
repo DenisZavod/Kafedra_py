@@ -29,6 +29,9 @@ def btn_6cliked(root):
 
 def btn_7cliked(root):
    wuf.create_window_upload_form(root)
+   
+def btn_8cliked(root):
+    pass
 
 def create_window_main(root):
     window_main = tk.Toplevel(root)  
@@ -84,3 +87,6 @@ def create_window_main(root):
     
     btn7 = ttk.Button(frame_main, text="Импорт списка", style="CustomButton2.TButton", command=lambda:btn_7cliked(root))
     btn7.grid(row=3, column=0, sticky="ew")
+    
+    btn8 = ttk.Button(frame_main, text="AI-ассистент", style="CustomButton2.TButton", command=lambda:btn_8cliked(root))
+    btn8.grid(row=3, column=1, sticky="ew")
