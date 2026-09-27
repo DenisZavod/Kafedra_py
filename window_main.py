@@ -8,6 +8,7 @@ import window_grade as wgr
 import window_user_storage as wust
 import window_mail as wml
 import window_upload_form as wuf
+import window_ai_assistant as waa
 
 def btn_1cliked(root):
     wgr.create_window_grade(root)
@@ -31,7 +32,7 @@ def btn_7cliked(root):
    wuf.create_window_upload_form(root)
    
 def btn_8cliked(root):
-    pass
+    waa.create_window_ai_assistant(root)
 
 def create_window_main(root):
     window_main = tk.Toplevel(root)  
